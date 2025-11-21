@@ -1,0 +1,751 @@
+[
+  {
+    "table_name": "project_milestones",
+    "table_description": "Table describing the key milestones of pharmaceutical R&D projects, tracking critical decision points and achievements throughout the drug development lifecycle from early research phases through regulatory approval and market launch",
+    "table_columns": [
+      {
+        "column_name": "name",
+        "column_type": "string",
+        "column_description": "The milestone code and name representing key stages in the drug development lifecycle, from early research phases through regulatory approval and market launch"
+      },
+      {
+        "column_name": "description",
+        "column_type": "string",
+        "column_description": "The detailed description of the milestone"
+      },
+      {
+        "column_name": "project_code",
+        "column_type": "string",
+        "column_description": "The unique identifier comprised of the drug substance code and a system assigned consecutive number used to identify the Project. Whilst the Project is managed by Discovery it has an R Code, when the Project moves into Drug Development it has a D code. Continuous Improvement projects have an N Code. The first project in the family has ends in 0, and subsequent projects go from 1-9, and A-Z (Excluding I and O)."
+      },
+      {
+        "column_name": "activity_code",
+        "column_type": "string",
+        "column_description": "A unique identifier comprised of the project code, a prefix determined by the activity type, and a system assigned consecutive number."
+      },
+      {
+        "column_name": "actual_start",
+        "column_type": "date",
+        "column_description": "The actual start date of the activity"
+      },
+      {
+        "column_name": "actual_finish",
+        "column_type": "date",
+        "column_description": "The actual finish date of the activity"
+      },
+      {
+        "column_name": "planned_start",
+        "column_type": "date",
+        "column_description": "The planned start date of the activity"
+      },
+      {
+        "column_name": "planned_finish",
+        "column_type": "date",
+        "column_description": "The planned finish date of the activity"
+      },
+      {
+        "column_name": "planning_status",
+        "column_type": "string",
+        "column_description": "Activity Planning Status indicates the position of an individual activity in the planning life cycle.  Activity planning status acts as a trigger for data transfer to and from PLANIT.  (i.e., APPROVED = transfer to MYTIME where appropriate, transfer to VCV for studies)."
+      },
+      {
+        "column_name": "science_funding_unit",
+        "column_type": "string",
+        "column_description": "The science funding unit responsible for the project activity, representing the organizational unit that provides financial support for the activity. Example values include 'Onc Late' and 'Rare Early'."
+      },
+      {
+        "column_name": "investment_decision_phase",
+        "column_type": "string",
+        "column_description": "Identifies the Investment Decision that sanctioned the activity. When taken together, these activities comprise the baseline for that Investment Decision. Example: 'PH3ID' (Phase 3 Investment Decision)."
+      },
+      {
+        "column_name": "internal_phase",
+        "column_type": "string",
+        "column_description": "The AZ defined phase that the activity is planned to support or deliver to, also known as the ‘done for’ phase. This is generally within a period from one investment decision to another. Example value: 'PH3'."
+      },
+      {
+        "column_name": "study_description",
+        "column_type": "string",
+        "column_description": "The detailed description of the study that the activity is part of, and is a connection point between PLANIT and VCV. Study execution model and delivery responsibility details, indicating whether pivotal studies are executed (IN-HOUSE), (OUTSOURCED), or regionally led (e.g., China Led, other regional models), enabling queries about internal vs external vs regional study execution models"
+      },
+      {
+        "column_name": "activity_type_description",
+        "column_type": "string",
+        "column_description": "Name components for activity type that explains what the abbreviations and other default syntax mean",
+        "column_data_map": [
+          {
+            "key": "CLP - Commit to Lead Profiling",
+            "description": "CLP - Commit to Lead Profiling"
+          },
+          {
+            "key": "CLOT - Commit to LO Toxicology",
+            "description": "CLOT - Commit to LO Toxicology"
+          },
+          {
+            "key": "FDGLPT - First Dose in GLP Tox",
+            "description": "FDGLPT - First Dose in GLP Tox"
+          },
+          {
+            "key": "PH1FSI - Phase 1 First Subject In",
+            "description": "PH1FSI - Phase 1 First Subject In"
+          },
+          {
+            "key": "FDPH1 - First Dose in Phase 1",
+            "description": "FDPH1 - First Dose in Phase 1"
+          },
+          {
+            "key": "PH1RES Final - Final Phase 1 Results",
+            "description": "PH1RES Final - Final Phase 1 Results"
+          },
+          {
+            "key": "FDPH1B - First Dose in Phase 1B",
+            "description": "FDPH1B - First Dose in Phase 1B"
+          },
+          {
+            "key": "POP(PH2A)ID - Proof of Principle (Phase 2a) Investment Decision",
+            "description": "POP(PH2A)ID - Proof of Principle (Phase 2a) Investment Decision"
+          },
+          {
+            "key": "SPH2A - Start Phase 2A",
+            "description": "SPH2A - Start Phase 2A"
+          },
+          {
+            "key": "PH2AFSI - Phase 2A First Subject In",
+            "description": "PH2AFSI - Phase 2A First Subject In"
+          },
+          {
+            "key": "FDPH2A - First Dose in Phase 2a",
+            "description": "FDPH2A - First Dose in Phase 2a"
+          },
+          {
+            "key": "PH2ARES Final - Final Phase 2A Results",
+            "description": "PH2ARES Final - Final Phase 2A Results"
+          },
+          {
+            "key": "PH2BFSI - Phase 2B First Subject In",
+            "description": "PH2BFSI - Phase 2B First Subject In"
+          },
+          {
+            "key": "FDPH2B - First Dose in Phase 2b",
+            "description": "FDPH2B - First Dose in Phase 2b"
+          },
+          {
+            "key": "PH2BRES Final - Final Phase 2B Results",
+            "description": "PH2BRES Final - Final Phase 2B Results"
+          },
+          {
+            "key": "PH3FSI - Phase 3 First Subject In",
+            "description": "PH3FSI - Phase 3 First Subject In"
+          },
+          {
+            "key": "FDPH3 - First Dose in Phase 3",
+            "description": "FDPH3 - First Dose in Phase 3"
+          },
+          {
+            "key": "PH3RES Final - Final Phase 3 Results",
+            "description": "PH3RES Final - Final Phase 3 Results"
+          },
+          {
+            "key": "FSUB - First Regulatory Submission",
+            "description": "FSUB - First Regulatory Submission"
+          },
+          {
+            "key": "FAPPRV - First Approval",
+            "description": "FAPPRV - First Approval"
+          },
+          {
+            "key": "FLNCH - First Launch",
+            "description": "FLNCH - First Launch"
+          }
+        ]
+      },
+      {
+        "column_name": "is_milestone",
+        "column_type": "boolean",
+        "column_description": "Whether the project activity is a milestone (0 duration activity)"
+      }
+    ]
+  },
+  {
+    "table_name": "module_milestones",
+    "table_description": "Table describing the operational milestones of clinical trial modules, tracking critical execution points throughout the clinical trial lifecycle from protocol approval through study completion, database lock, and regulatory submission",
+    "table_columns": [
+      {
+        "column_name": "name",
+        "column_type": "string",
+        "column_description": "The milestone code and name representing key stages in clinical trial execution, from protocol approval through study completion and regulatory submission"
+      },
+      {
+        "column_name": "description",
+        "column_type": "string",
+        "column_description": "The detailed description of the milestone"
+      },
+      {
+        "column_name": "project_code",
+        "column_type": "string",
+        "column_description": "The unique identifier comprised of the drug substance code and a system assigned consecutive number used to identify the Project. Whilst the Project is managed by Discovery it has an R Code, when the Project moves into Drug Development it has a D code. Continuous Improvement projects have an N Code. The first project in the family has ends in 0, and subsequent projects go from 1-9, and A-Z (Excluding I and O)."
+      },
+      {
+        "column_name": "activity_code",
+        "column_type": "string",
+        "column_description": "A unique identifier comprised of the project code, a prefix determined by the activity type, and a system assigned consecutive number."
+      },
+      {
+        "column_name": "actual_start",
+        "column_type": "date",
+        "column_description": "The actual start date of the activity"
+      },
+      {
+        "column_name": "actual_finish",
+        "column_type": "date",
+        "column_description": "The actual finish date of the activity"
+      },
+      {
+        "column_name": "planned_start",
+        "column_type": "date",
+        "column_description": "The planned start date of the activity"
+      },
+      {
+        "column_name": "planned_finish",
+        "column_type": "date",
+        "column_description": "The planned finish date of the activity"
+      },
+      {
+        "column_name": "planning_status",
+        "column_type": "string",
+        "column_description": "Activity Planning Status indicates the position of an individual activity in the planning life cycle.  Activity planning status acts as a trigger for data transfer to and from PLANIT.  (i.e., APPROVED = transfer to MYTIME where appropriate, transfer to VCV for studies)."
+      },
+      {
+        "column_name": "science_funding_unit",
+        "column_type": "string",
+        "column_description": "The science funding unit responsible for the project activity, representing the organizational unit that provides financial support for the activity. Example values include 'Onc Late' and 'Rare Early'."
+      },
+      {
+        "column_name": "investment_decision_phase",
+        "column_type": "string",
+        "column_description": "Identifies the Investment Decision that sanctioned the activity. When taken together, these activities comprise the baseline for that Investment Decision. Example: 'PH3ID' (Phase 3 Investment Decision)."
+      },
+      {
+        "column_name": "internal_phase",
+        "column_type": "string",
+        "column_description": "The AZ defined phase that the activity is planned to support or deliver to, also known as the ‘done for’ phase. This is generally within a period from one investment decision to another. Example value: 'PH3'."
+      },
+      {
+        "column_name": "study_description",
+        "column_type": "string",
+        "column_description": "The detailed description of the study that the activity is part of, and is a connection point between PLANIT and VCV. Study execution model and delivery responsibility details, indicating whether pivotal studies are executed (IN-HOUSE), (OUTSOURCED), or regionally led (e.g., China Led, other regional models), enabling queries about internal vs external vs regional study execution models"
+      },
+      {
+        "column_name": "activity_type_description",
+        "column_type": "string",
+        "column_description": "Name components for activity type that explains what the abbreviations and other default syntax mean",
+        "column_data_map": [
+          {
+            "key": "Last Document In (LDI) date to Regulatory",
+            "description": "Last Document In (LDI) date to Regulatory"
+          },
+          {
+            "key": "Clinical Trial Application Dispatch",
+            "description": "Clinical Trial Application Dispatch"
+          },
+          {
+            "key": "Clinical Trial Application Submission",
+            "description": "Clinical Trial Application Submission"
+          },
+          {
+            "key": "Clinical Trial Application Approval",
+            "description": "Clinical Trial Application Approval"
+          },
+          {
+            "key": "Submission of Global End of Trial Declaration",
+            "description": "Submission of Global End of Trial Declaration"
+          },
+          {
+            "key": "Submission of Final CSR/Synopsis",
+            "description": "Submission of Final CSR/Synopsis"
+          },
+          {
+            "key": "Clinical Study Protocol (CSP) Approval",
+            "description": "Clinical Study Protocol (CSP) Approval"
+          },
+          {
+            "key": "First Subject In (FSI)",
+            "description": "First Subject In (FSI)"
+          },
+          {
+            "key": "Last Subject In (LSI)",
+            "description": "Last Subject In (LSI)"
+          },
+          {
+            "key": "Last Subject Last Visit (LSLV)",
+            "description": "Last Subject Last Visit (LSLV)"
+          },
+          {
+            "key": "SIR Set-Up",
+            "description": "SIR Set-Up"
+          },
+          {
+            "key": "Database Lock (DBL)",
+            "description": "Database Lock (DBL)"
+          },
+          {
+            "key": "Planned Stats Complete (PSC)",
+            "description": "Planned Stats Complete (PSC)"
+          },
+          {
+            "key": "Clinical Interpretation Meeting (CIM)",
+            "description": "Clinical Interpretation Meeting (CIM)"
+          },
+          {
+            "key": "Clinical Study Report (CSR) Approved",
+            "description": "Clinical Study Report (CSR) Approved"
+          },
+          {
+            "key": "China CTP Submission",
+            "description": "China CTP Submission"
+          },
+          {
+            "key": "China CTP Approval",
+            "description": "China CTP Approval"
+          }
+        ]
+      },
+      {
+        "column_name": "is_milestone",
+        "column_type": "boolean",
+        "column_description": "Whether the project activity is a milestone (0 duration activity)"
+      }
+    ]
+  },
+  {
+    "table_name": "activities",
+    "table_description": "Table describing the detailed clinical study activities and work packages within pharmaceutical R&D projects, tracking specific clinical trial execution tasks, cost estimates, and resource allocation from study design through enrollment, treatment, and reporting phases",
+    "table_columns": [
+      {
+        "column_name": "name",
+        "column_type": "string",
+        "column_description": "The activity code and name representing key clinical trial activities, from study startup through enrollment, treatment, and reporting phases"
+      },
+      {
+        "column_name": "description",
+        "column_type": "string",
+        "column_description": "The detailed description of the activity"
+      },
+      {
+        "column_name": "project_code",
+        "column_type": "string",
+        "column_description": "The unique identifier comprised of the drug substance code and a system assigned consecutive number used to identify the Project. Whilst the Project is managed by Discovery it has an R Code, when the Project moves into Drug Development it has a D code. Continuous Improvement projects have an N Code. The first project in the family has ends in 0, and subsequent projects go from 1-9, and A-Z (Excluding I and O)."
+      },
+      {
+        "column_name": "activity_code",
+        "column_type": "string",
+        "column_description": "A unique identifier comprised of the project code, a prefix determined by the activity type, and a system assigned consecutive number."
+      },
+      {
+        "column_name": "planning_status",
+        "column_type": "string",
+        "column_description": "Activity Planning Status indicates the position of an individual activity in the planning life cycle.  Activity planning status acts as a trigger for data transfer to and from PLANIT.  (i.e., APPROVED = transfer to MYTIME where appropriate, transfer to VCV for studies)."
+      },
+      {
+        "column_name": "estimate_at_completion_eac",
+        "column_type": "number",
+        "column_description": "Actual costs to date - both external and internal (resource) - plus forecasted future costs (external/internal) to give the total cost of an activity at completion"
+      },
+      {
+        "column_name": "estimate_to_complete_etc",
+        "column_type": "number",
+        "column_description": "The forecasted costs and resources for future activities only"
+      },
+      {
+        "column_name": "actual_cost_acwp",
+        "column_type": "number",
+        "column_description": "The actual cost of work performed (ACWP) for the clinical study activity, representing the money already spent on the study to date"
+      },
+      {
+        "column_name": "science_funding_unit",
+        "column_type": "string",
+        "column_description": "The science funding unit responsible for the project activity, representing the organizational unit that provides financial support for the activity. Example values include 'Onc Late' and 'Rare Early'."
+      },
+      {
+        "column_name": "investment_decision_phase",
+        "column_type": "string",
+        "column_description": "Identifies the Investment Decision that sanctioned the activity. When taken together, these activities comprise the baseline for that Investment Decision. Example: 'PH3ID' (Phase 3 Investment Decision)."
+      },
+      {
+        "column_name": "internal_phase",
+        "column_type": "string",
+        "column_description": "The AZ defined phase that the activity is planned to support or deliver to, also known as the ‘done for’ phase. This is generally within a period from one investment decision to another. Example value: 'PH3'."
+      },
+      {
+        "column_name": "study_description",
+        "column_type": "string",
+        "column_description": "The detailed description of the study that the activity is part of, and is a connection point between PLANIT and VCV. Study execution model and delivery responsibility details, indicating whether pivotal studies are executed (IN-HOUSE), (OUTSOURCED), or regionally led (e.g., China Led, other regional models), enabling queries about internal vs external vs regional study execution models"
+      },
+      {
+        "column_name": "activity_type_description",
+        "column_type": "string",
+        "column_description": "Name components for activity type that explains what the abbreviations and other default syntax mean",
+        "column_data_map": [
+          {
+            "key": "Phase 3 Clinical Trials",
+            "description": "Phase 3 Clinical Trials"
+          },
+          {
+            "key": "Design Specifications (Phase 3)",
+            "description": "Design Specifications (Phase 3)"
+          },
+          {
+            "key": "DxxxxCxxxxx Pivotal Comparator 1 Study",
+            "description": "DxxxxCxxxxx Pivotal Comparator 1 Study"
+          },
+          {
+            "key": "Regulatory Clinical Trial Applications (CTA) and Approval",
+            "description": "Regulatory Clinical Trial Applications (CTA) and Approval"
+          },
+          {
+            "key": "Study Start Up",
+            "description": "Study Start Up"
+          },
+          {
+            "key": "Protocol (CSP) and Informed Consent Form (ICF) Developed",
+            "description": "Protocol (CSP) and Informed Consent Form (ICF) Developed"
+          },
+          {
+            "key": "Set Up Study",
+            "description": "Set Up Study"
+          },
+          {
+            "key": "Study Enrollment and Treatment",
+            "description": "Study Enrollment and Treatment"
+          },
+          {
+            "key": "Enrollment",
+            "description": "Enrollment"
+          },
+          {
+            "key": "Treatment",
+            "description": "Treatment"
+          },
+          {
+            "key": "Study Interpretation / Reporting (SIR)",
+            "description": "Study Interpretation / Reporting (SIR)"
+          },
+          {
+            "key": "DxxxxCxxxxx Pivotal Comparator 2 Study",
+            "description": "DxxxxCxxxxx Pivotal Comparator 2 Study"
+          },
+          {
+            "key": "DxxxxCxxxxx Pivotal Comparator Study (China Only)",
+            "description": "DxxxxCxxxxx Pivotal Comparator Study (China Only)"
+          },
+          {
+            "key": "China Protocol Development and CTP Preparation",
+            "description": "China Protocol Development and CTP Preparation"
+          },
+          {
+            "key": "China CTP Review",
+            "description": "China CTP Review"
+          },
+          {
+            "key": "China SIR Set-Up",
+            "description": "China SIR Set-Up"
+          },
+          {
+            "key": "China Clinical Study Activities (China Joins)",
+            "description": "China Clinical Study Activities (China Joins)"
+          },
+          {
+            "key": "China Tail (Global Database Lock to China CSR)",
+            "description": "China Tail (Global Database Lock to China CSR)"
+          },
+          {
+            "key": "China Study Startup",
+            "description": "China Study Startup"
+          },
+          {
+            "key": "China Study Execution",
+            "description": "China Study Execution"
+          },
+          {
+            "key": "China Enrollment",
+            "description": "China Enrollment"
+          },
+          {
+            "key": "China Treatment",
+            "description": "China Treatment"
+          },
+          {
+            "key": "China Study Interpretation / Reporting (SIR)",
+            "description": "China Study Interpretation / Reporting (SIR)"
+          },
+          {
+            "key": "China CSR Development",
+            "description": "China CSR Development"
+          }
+        ]
+      },
+      {
+        "column_name": "is_milestone",
+        "column_type": "boolean",
+        "column_description": "Whether the project activity is a milestone (0 duration activity)"
+      }
+    ]
+  },
+  {
+    "table_name": "finance",
+    "table_description": "Table describing the financial data for pharmaceutical R&D projects, tracking R&D costs, revenue projections, and financial metrics across different phases of drug development",
+    "table_columns": [
+      {
+        "column_name": "project_code",
+        "column_type": "string",
+        "column_description": "The unique identifier comprised of the drug substance code and a system assigned consecutive number used to identify the Project. Whilst the Project is managed by Discovery it has an R Code, when the Project moves into Drug Development it has a D code. Continuous Improvement projects have an N Code. The first project in the family has ends in 0, and subsequent projects go from 1-9, and A-Z (Excluding I and O)."
+      },
+      {
+        "column_name": "project_name",
+        "column_type": "string",
+        "column_description": "The Project Name is a unique description of the project subject to Drug Project Naming Business Rules to ensure consistency of project names across R&D units and business sytems and facilitate project identification and differentiation. The single, unique Project Name will be used within PLANIT, PIVOT, and PS&M / Finance reports"
+      },
+      {
+        "column_name": "project_finance_contact",
+        "column_type": "string",
+        "column_description": "The finance contact person responsible for the project's financial oversight and reporting"
+      },
+      {
+        "column_name": "late_external_ra_rd_cost_2022",
+        "column_type": "number",
+        "column_description": "Cost associate to Late stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "early_external_ra_rd_cost_2022",
+        "column_type": "number",
+        "column_description": "Cost associate to Early stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "ra_ext_project_cost_2022",
+        "column_type": "number",
+        "column_description": "Total project Cost associate that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "late_external_ra_rd_cost_2023",
+        "column_type": "number",
+        "column_description": "Cost associate to Late stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "early_external_ra_rd_cost_2023",
+        "column_type": "number",
+        "column_description": "Cost associate to Early stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "ra_ext_project_cost_2023",
+        "column_type": "number",
+        "column_description": "Total project Cost associate that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "late_external_ra_rd_cost_2024",
+        "column_type": "number",
+        "column_description": "Cost associate to Late stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "early_external_ra_rd_cost_2024",
+        "column_type": "number",
+        "column_description": "Cost associate to Early stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "ra_ext_project_cost_2024",
+        "column_type": "number",
+        "column_description": "Total project Cost associate that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "late_external_ra_rd_cost_2025",
+        "column_type": "number",
+        "column_description": "Cost associate to Late stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "early_external_ra_rd_cost_2025",
+        "column_type": "number",
+        "column_description": "Cost associate to Early stage study that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "ra_ext_project_cost_2025",
+        "column_type": "number",
+        "column_description": "Total project Cost associate that has been risk-adjusted for external Research & Development costs only"
+      },
+      {
+        "column_name": "remaining_rd_costs",
+        "column_type": "number",
+        "column_description": "Sum of projected R&D demand forecasted from current year to launch for the base case launch scenario. Costs are unadjusted for attrition or slippage and is a total of internal and external costs"
+      },
+      {
+        "column_name": "net_present_value",
+        "column_type": "number",
+        "column_description": "Net Present Value (NPV) takes into consideration all cash inflows and outflows. It takes account that cash in the future is worth less than it currently is and it represents the \"Present\" value of the future cash flows"
+      },
+      {
+        "column_name": "expected_net_present_value",
+        "column_type": "number",
+        "column_description": "Each valuation model has multiple scenarios with every scenario having its own Net Present Value. The expected Net Present Value (eNPV) is calculated by multiplying the NPV and probability of each scenario and summing the resulting values"
+      },
+      {
+        "column_name": "peak_year_revenue",
+        "column_type": "number",
+        "column_description": "Peak Year Revenue (PYR) represents the highest unadjusted revenue figure for any year in the base case scenario"
+      },
+      {
+        "column_name": "base_ra_rev_2027",
+        "column_type": "number",
+        "column_description": "Risk-adjusted revenue (base revenue multiplied by calculated probability of launch) for 2027"
+      },
+      {
+        "column_name": "base_ra_rev_2028",
+        "column_type": "number",
+        "column_description": "Risk-adjusted revenue (base revenue multiplied by calculated probability of launch) for 2028"
+      },
+      {
+        "column_name": "base_ra_rev_2030",
+        "column_type": "number",
+        "column_description": "Risk-adjusted revenue (base revenue multiplied by calculated probability of launch) for 2030"
+      },
+      {
+        "column_name": "base_ra_rev_2032",
+        "column_type": "number",
+        "column_description": "Risk-adjusted revenue (base revenue multiplied by calculated probability of launch) for 2032"
+      },
+      {
+        "column_name": "base_ra_rev_2033",
+        "column_type": "number",
+        "column_description": "Risk-adjusted revenue (base revenue multiplied by calculated probability of launch) for 2033"
+      },
+      {
+        "column_name": "base_ra_rev_2034",
+        "column_type": "number",
+        "column_description": "Risk-adjusted revenue (base revenue multiplied by calculated probability of launch) for 2034"
+      },
+      {
+        "column_name": "base_rev_2027",
+        "column_type": "number",
+        "column_description": "Unadjusted revenue curve for the defined base scenario for 2027"
+      },
+      {
+        "column_name": "base_rev_2028",
+        "column_type": "number",
+        "column_description": "Unadjusted revenue curve for the defined base scenario for 2028"
+      },
+      {
+        "column_name": "base_rev_2030",
+        "column_type": "number",
+        "column_description": "Unadjusted revenue curve for the defined base scenario for 2030"
+      },
+      {
+        "column_name": "base_rev_2032",
+        "column_type": "number",
+        "column_description": "Unadjusted revenue curve for the defined base scenario for 2032"
+      },
+      {
+        "column_name": "base_rev_2033",
+        "column_type": "number",
+        "column_description": "Unadjusted revenue curve for the defined base scenario for 2033"
+      },
+      {
+        "column_name": "base_rev_2034",
+        "column_type": "number",
+        "column_description": "Unadjusted revenue curve for the defined base scenario for 2034"
+      }
+    ]
+  },
+  {
+    "table_name": "projects",
+    "table_description": "Table describing pharmaceutical R&D projects, tracking project details, status, organizational structure, and therapeutic focus areas from project initiation through development phases",
+    "table_columns": [
+      {
+        "column_name": "project_code",
+        "column_type": "string",
+        "column_description": "The unique identifier comprised of the drug substance code and a system assigned consecutive number used to identify the Project. Whilst the Project is managed by Discovery it has an R Code, when the Project moves into Drug Development it has a D code. Continuous Improvement projects have an N Code. The first project in the family has ends in 0, and subsequent projects go from 1-9, and A-Z (Excluding I and O)."
+      },
+      {
+        "column_name": "name",
+        "column_type": "string",
+        "column_description": "The descriptive name of the pharmaceutical R&D project"
+      },
+      {
+        "column_name": "description",
+        "column_type": "string",
+        "column_description": "Any name components that will not fit within the recommended character limit must be included in the Project Description field. The same discipline of consistent use of terms and the order of terms must be applied in both the Program Name and Program Description fields as outlined in the Drug Project Naming Business Rules document"
+      },
+      {
+        "column_name": "new_opportunity",
+        "column_type": "boolean",
+        "column_description": "New project opportunity identified during the Long Range Planning (LRP) process (e.g., new therapy area)"
+      },
+      {
+        "column_name": "planning_status",
+        "column_type": "string",
+        "column_description": "Project Planning Status indicates the position of a project in the planning life cycle (i.e., 3-APPROVED = post governance)"
+      },
+      {
+        "column_name": "project_phase",
+        "column_type": "string",
+        "column_description": "Represents the development phase that the project is currently in. Triggered when the appropriate project (TLV) milestone is achieved. Also known as DPOM-BPOM-CI Phase"
+      },
+      {
+        "column_name": "rd_unit",
+        "column_type": "string",
+        "column_description": "Organizational description identifying major R&D Unit (e.g., Biopharma, Oncology, Rare Disease), early or late phase development, then broken down as appropriate by therapy area and small vs large molecule"
+      },
+      {
+        "column_name": "program",
+        "column_type": "string",
+        "column_description": "The program or portfolio that the project belongs to, representing the strategic grouping of related projects "
+      },
+      {
+        "column_name": "project_manager_description",
+        "column_type": "string",
+        "column_description": "Name of the Global Project Manager with primary responsibility for the project"
+      },
+      {
+        "column_name": "owner_description",
+        "column_type": "string",
+        "column_description": "Name of the Project Information Manager providing support for the project"
+      },
+      {
+        "column_name": "approved_priority",
+        "column_type": "string",
+        "column_description": "The priority assigned to a specific project during major or minor portfolio reviews. There are tiers of priority (1-4) to be updated by the PLANIT Support team via the TA Portfolio Analysts. Default value - Not Prioritised"
+      },
+      {
+        "column_name": "product",
+        "column_type": "string",
+        "column_description": "The Product contains the 7-digit AZD# generated in the Product Breakdown Structure"
+      },
+      {
+        "column_name": "disease_area",
+        "column_type": "string",
+        "column_description": "Indicates a categorization of a group of diseases. Values for disease area are controlled by the structure of the Disease Breakdown Structure"
+      },
+      {
+        "column_name": "research_area",
+        "column_type": "string",
+        "column_description": "The Research Area is assigned within the Disease Breakdown Structure in relation to Therapeutic Area assignment "
+      },
+      {
+        "column_name": "therapy_area",
+        "column_type": "string",
+        "column_description": "Organizational description as assigned to the Disease in the Disease Breakdown Structure. Available in the Project List, via the project properties, and in the Project Plan. Assigned to a project based on selection of Disease"
+      },
+      {
+        "column_name": "project_type",
+        "column_type": "string",
+        "column_description": "The type of the project, displayed at the activity level (NME = New Molecular Entity, LCM = Life Cycle Management"
+      },
+      {
+        "column_name": "franchise",
+        "column_type": "string",
+        "column_description": "Custom reporting summary for Therapy Area (e.g., respiratory franchise includes asthma and COPD diseases). For financial reporting purposes only"
+      },
+      {
+        "column_name": "pillar",
+        "column_type": "string",
+        "column_description": "Pillar represents a subcategory within each of the Franchises divded by asset, MoA, etc. (e.g., Enhertu, Ceralasertib, Capivasertib), and a new pillar is created when an INN (generic name) is obtained. For financial reporting purposes only"
+      }
+    ]
+  }
+]
